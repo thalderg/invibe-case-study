@@ -377,12 +377,13 @@ per esempio **n8n**:
 
 ## 10. Come ho usato l'AI
 
-<!-- DA COMPLETARE / RIVEDERE prima della consegna: tempo impiegato e parti da personalizzare -->
 
 - **Strumenti**: Claude Code (Anthropic), usato per analizzare i requisiti, discutere le scelte di progetto, generare codice e test, preparare diagrammi e documentazione.
 - **Mie decisioni**: stack (Python + SQLite) e semplicità di installazione; chiavi primarie intere ovunque dopo aver notato l'incoerenza dei nomi delle chiavi; errore su pratica duplicata e salto dei bonifici già importati; separazione tra API (codici di stato corretti) e pagine; scelta e valutazione dei 5 rischi.
-- **Generato con l'AI e rivisto da me**: codice in `app/`, test, diagrammi Mermaid, bozza di questo README; ogni file è stato ripassato riga per riga.
+- **Generato con l'AI e rivisto da me**: codice in `app/`, test, diagrammi Mermaid, bozza di questo README.
 - **Verifica**: test automatici confrontati con la tabella dei risultati attesi; test sui casi limite e su sequenze casuali di bonifici; "mutazioni" del codice per controllare che i test falliscano davvero; prova manuale di comandi, pagina e `/docs`.
 - **Problemi trovati e risolti**: nomi delle chiavi incoerenti nello schema; import dei moduli in pytest; una sintassi valida solo da Python 3.12; gli endpoint di import restituivano HTML con status 200 anche in caso di errore (ora 201/409/400); la protezione delle chiavi esterne non era coperta da un test.
 - **Limiti e ipotesi**: vedi §7.
-- **Tempo impiegato**: _circa X ore_.
+- **Tempo impiegato: circa 5 ore**
+  - *~2 ore* – comprensione della richiesta e della terminologia gestionale (pratica, quota, rata, imputazione, incassato e residuo) e pianificazione del lavoro.
+  - *~3 ore* – sviluppo con l'AI e verifica di ogni passo: decisioni di progetto prima di ogni parte (schema e chiavi, gestione di duplicati, bonifici non attribuibili ed eccedenze); ripasso del codice generato; controllo che i test fossero esaustivi (casi limite, test che falliscono davvero quando il codice viene rotto); prova manuale di comandi, pagina e API, con le correzioni emerse (codici di stato delle API, resoconti più chiari); analisi dei rischi della Parte B e revisione del README.
