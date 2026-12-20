@@ -18,7 +18,8 @@ erDiagram
     UTENTE |o..o{ PAGAMENTO : "registra (non nella demo)"
 
     PRATICA {
-        TEXT practice_id PK "CASE-1001"
+        INTEGER id PK
+        TEXT codice UK "CASE-1001"
         TEXT virtual_iban UK "DEMO-IBAN-1001, uno per pratica"
         TEXT destinazione "Zante"
         DATE data_inizio
@@ -26,8 +27,8 @@ erDiagram
     }
     PARTECIPANTE {
         INTEGER id PK
-        TEXT practice_id FK "-> PRATICA"
-        TEXT codice "P-001, UNIQUE con practice_id"
+        INTEGER pratica_id FK "-> PRATICA"
+        TEXT codice "P-001, UNIQUE con pratica_id"
         TEXT nome
         TEXT cognome
     }
@@ -47,8 +48,9 @@ erDiagram
         INTEGER importo_cent "rata 3 = quota - rata1 - rata2"
     }
     PAGAMENTO {
-        TEXT id_movimento PK "TX-001"
-        TEXT practice_id FK "-> PRATICA, trovata da iban_virtuale"
+        INTEGER id PK
+        TEXT id_movimento UK "TX-001"
+        INTEGER pratica_id FK "-> PRATICA, trovata da iban_virtuale"
         INTEGER partecipante_id FK "-> PARTECIPANTE, trovato da causale"
         DATE data
         TEXT iban_virtuale
@@ -57,7 +59,7 @@ erDiagram
     }
     IMPUTAZIONE {
         INTEGER id PK
-        TEXT id_movimento FK "-> PAGAMENTO"
+        INTEGER pagamento_id FK "-> PAGAMENTO"
         INTEGER rata_id FK "-> RATA"
         INTEGER importo_cent "quota del bonifico su quella rata"
     }
