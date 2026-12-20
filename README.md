@@ -386,4 +386,4 @@ per esempio **n8n**:
 - **Limiti e ipotesi**: vedi §7.
 - **Tempo impiegato: circa 5 ore**
   - *~2 ore* – comprensione della richiesta e della terminologia gestionale (pratica, quota, rata, imputazione, incassato e residuo) e pianificazione del lavoro.
-  - *~3 ore* – sviluppo con l'AI e verifica di ogni passo: decisioni di progetto prima di ogni parte (schema e chiavi, gestione di duplicati, bonifici non attribuibili ed eccedenze); ripasso del codice generato; controllo che i test fossero esaustivi (casi limite, test che falliscono davvero quando il codice viene rotto); prova manuale di comandi, pagina e API, con le correzioni emerse (codici di stato delle API, resoconti più chiari); analisi dei rischi della Parte B e revisione del README.
+  - *~3 ore* – sviluppo con l'AI e verifica di ogni passo, analisi dei rischi e revisione del README.
