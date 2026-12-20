@@ -2,7 +2,8 @@
 
 Prototipo per un assessment di selezione (InVibe): gestionale di pratiche di viaggio di gruppo con
 quote, rate e bonifici. Python + SQLite + FastAPI. Dati solo fittizi. Il requisito ufficiale è in
-`docs/Assessment_InVibe.docx`; il README spiega progetto, scelte, test e rischi.
+`docs/Assessment_InVibe.docx`; il README contiene solo ciò che l'assessment richiede; i dettagli (scelte, test, rischi spiegati)
+sono in `docs/approfondimenti.md`, i diagrammi in `docs/diagrammi.md`.
 
 ## Note locali (facoltative)
 
@@ -53,7 +54,7 @@ rm -f data/invibe.db                                                 # ripartire
 - Lo schema usa `CREATE TABLE IF NOT EXISTS`: dopo una modifica a `schema.sql` bisogna cancellare `data/invibe.db`.
 - I test usano `connect(":memory:")` e `app.dependency_overrides[get_conn]`: non devono mai toccare `data/invibe.db`.
 - Compatibilità Python 3.10: niente f-string con virgolette annidate dello stesso tipo (sintassi solo 3.12).
-- `.venv/`, `*.db`, `.claude/` e `locale/` sono esclusi da git.
+- `.venv/`, `*.db`, `.claude/`, `locale/` e `history/` sono esclusi da git (`history/` conserva versioni precedenti, es. il primo README).
 - Mantenere 4 dipendenze in `requirements.txt`: aggiungerne una va discusso prima.
 - Ogni modifica alla logica va accompagnata da un test; verificare che il test fallisca se la logica viene rotta.
 - Rischi e limiti nuovi vanno annotati in `docs/note-rischi.md`.
