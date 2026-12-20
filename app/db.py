@@ -8,7 +8,8 @@ SCHEMA_PATH = ROOT / "schema.sql"
 
 
 def connect(path=DB_PATH):
-    conn = sqlite3.connect(path)
+    # check_same_thread=False: FastAPI puo' usare la connessione da thread diversi
+    conn = sqlite3.connect(path, check_same_thread=False)
     conn.row_factory = sqlite3.Row             # righe leggibili per nome colonna
     conn.execute("PRAGMA foreign_keys = ON")   # in SQLite le FK vanno attivate
     return conn
